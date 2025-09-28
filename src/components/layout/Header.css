@@ -1,0 +1,107 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  background: #131921;
+
+  height: 60px;
+  width: 100%;
+  align-items: center;
+  top: 0;
+  z-index: 100;
+  position: sticky;
+  /* padding: 6px; */
+}
+.header_logo {
+  height: 60px;
+  width: 100px;
+  object-fit: contain;
+  margin: 0 20px;
+  margin-top: 18px;
+  margin-right: 0px;
+  /* padding-left: 6px; */
+}
+.header_domain {
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+.header_delivery {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 5px;
+  margin-right: 2px;
+  margin-bottom: 5px;
+  padding: 0 9px;
+  color: white;
+  font-size: 14px;
+  /* margin-left: 10px; */
+  height: 50px;
+}
+.header_destination {
+  display: flex;
+  flex-direction: column;
+  margin-left: 3px;
+}
+.header_locationIcon {
+  height: 18px !important;
+  width: 15px !important;
+  margin-top: 8px;
+  position: static;
+  left: 2px;
+  top: 8px;
+}
+.header_city {
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 400;
+}
+.header_update {
+  font-size: 13px;
+  font-weight: 700;
+}
+.header_search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  border-radius: 24px;
+}
+.header_input {
+  height: 12px;
+  padding: 10px;
+  border: none;
+  width: 100%;
+}
+.search_icon {
+  padding: 5px;
+  height: 22px !important;
+  background-color: #cd9042;
+}
+.header_nav {
+  display: flex;
+  justify-content: space-evenly;
+}
+.header_option {
+  display: flex;
+  flex-direction: column;
+  margin: 0 10px;
+  color: #ffffff;
+}
+.header_optionOne {
+  font-size: 10px;
+}
+.header_optionTwo {
+  font-size: 13px;
+  font-weight: 800;
+}
+.header_optionCart {
+  display: flex;
+  align-items: center;
+  color: white;
+  margin-right: 20px;
+}
+.header_basketCount {
+  margin-left: 10px;
+  margin-right: 10px;
+}

@@ -1,0 +1,21 @@
+{
+  "extends": [
+    "react-app",
+    "react-app/jest",
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended",
+    "prettier"
+  ],
+  "rules": {
+    "no-unused-vars": "warn",
+    "no-undef": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/no-unescaped-entities": "off" // <--- Add this line
+  },
+  "settings": {
+    "react": {
+      "version": "detect"
+    }
+  }
+}
