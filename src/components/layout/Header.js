@@ -3,15 +3,16 @@ import React from "react";
 import { Link, NavLink, Routes, Route } from "react-router-dom";
 import "./Header.css";
 import SearchIcon from "@mui/icons-material/Search";
-import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
+import ShoppingCartOutlinedIcon from "@mui/icons-material/ShoppingCartOutlined";
+// import AddShoppingCartIcon from "@mui/icons-material/AddShoppingCart";
 import FmdGoodOutlinedIcon from "@mui/icons-material/FmdGoodOutlined";
 import ShoppingContext from "../../context/shopping/shoppingContext";
 import { auth } from "../../firebase";
 import Checkout from "../Checkout";
 
-<Routes>
+{/* <Routes>
   <Route path="/checkout" element={<Checkout />} />
-</Routes>;
+</Routes>; */}
 
 const Header = () => {
   const shoppingContext = useContext(ShoppingContext);
@@ -41,7 +42,7 @@ const Header = () => {
         </div>
       </div>
       <div className="header_search">
-        <input className="header_input" type="text" />
+        <input className="header_input" type="text" placeholder="Search Amazon.co.za" />
         <SearchIcon className="search_icon" />
       </div>
       <div className="header_nav">
@@ -64,15 +65,14 @@ const Header = () => {
           </div>
         </Link>
       </div>
-      <div className="header_nav">
+      <div className="header_nav_cart">
         <Link to="/checkout">
-          <div className="header_optionCcart">
+          <div className="header_optionCart">
             <span className="header_optionTwo header_basketCount">
               {basket?.length}
             </span>
-            <AddShoppingCartIcon className="cart_icon" />
-
-            {/* <span>Basket</span> */}
+            <ShoppingCartOutlinedIcon className="cart_icon" />
+            <span className="basketcart_title">Basket</span>
           </div>
         </Link>
       </div>
