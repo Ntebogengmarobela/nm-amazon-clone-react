@@ -1,4 +1,4 @@
-import React,{ useContext, useEffect } from "react";
+import React, { useContext, useEffect } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
@@ -16,7 +16,7 @@ import Payment from "./components/Payment";
 import Orders from "./components/Orders";
 
 const promise = loadStripe(
-  "pk_test_51SBljwFmfGhxG7gNm9aWCRT3fZSUcovYL4Z0vxZilbcOO5XRMpVWhcXewPQmOCD7VzrYVNSMLDq9FU0ptaJosRri00zyl3hUQx",
+  "pk_test_51SBljwFmfGhxG7gNm9aWCRT3fZSUcovYL4Z0vxZilbcOO5XRMpVWhcXewPQmOCD7VzrYVNSMLDq9FU0ptaJosRri00zyl3hUQx"
 );
 
 const App = () => {
@@ -24,6 +24,7 @@ const App = () => {
   const { setUser } = shoppingContext;
 
   useEffect(() => {
+    // Listen for Firebase Auth state changes
     const unsubscribe = auth.onAuthStateChanged((authUser) => {
       console.log("User is auth ->", authUser);
 
@@ -33,8 +34,10 @@ const App = () => {
         setUser(null);
       }
     });
-    // return () => unsubscribe();
-  }, []);
+
+    // Cleanup subscription on unmount
+    return () => unsubscribe();
+  }, [setUser]); 
 
   return (
     <>
@@ -44,20 +47,21 @@ const App = () => {
           <Route path="/" element={<Navigate to="/home" />} />
           <Route path="/home" element={<Home />} />
           <Route path="/home/username" element={<p>Welcome username!</p>} />
-          <Route>
-            <Route path="/products" element={<Products />} />
-            <Route path="/products/:id" element={<ProductDetails />} />
-            <Route path="/checkout" element={<Checkout />}></Route>
-            <Route path="/orders" element={<Orders />}></Route>
-            <Route
-              path="/payment"
-              element={
-                <Elements stripe={promise}>
-                  <Payment />
-                </Elements>
-              }
-            />
-          </Route>
+
+          <Route path="/products" element={<Products />} />
+          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/orders" element={<Orders />} />
+
+          <Route
+            path="/payment"
+            element={
+              <Elements stripe={promise}>
+                <Payment />
+              </Elements>
+            }
+          />
+
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
@@ -67,4 +71,3 @@ const App = () => {
 };
 
 export default App;
-
